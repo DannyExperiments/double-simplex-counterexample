@@ -1,0 +1,1 @@
+PASS: 1024 matrix identities per matrix, 4960 triples, rank 15, odd cycle [0, 2, 6, 14, 30]

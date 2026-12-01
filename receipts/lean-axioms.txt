@@ -1,0 +1,4 @@
+'Simplex.maskFixesSign' depends on axioms: [propext]
+'Simplex.pairSigns' depends on axioms: [propext]
+'Simplex.triangleFreeShifts' depends on axioms: [propext]
+'Simplex.fiveCycle' depends on axioms: [propext]

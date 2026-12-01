@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\raggedbottom
+\emergencystretch=2em
+\title{A counterexample to uniqueness of the double regular simplex}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+A set of 32 distinct unit vectors in dimension 15 attains the maximum size for obtuse almost-equiangular sets and cannot be partitioned into two regular simplices. A matching lift enforces the required centering while preserving an odd cycle.
+\end{abstract}
+\maketitle
+See \cite{source} for the original problem.
+
+The matching lift supplies centering. Clebsch support, the uncentered constructions, and the centered Gram correspondence have earlier sources. The manuscript claims no smallest dimension.
+
+\section*{The theorem and its proof}
+
+\textbf{Result.} There are 32 distinct unit vectors in \texttt{R\textasciicircum{}15} such that every three contain a pair of inner product \texttt{-1/15}, but they cannot be partitioned into two regular 15-simplices. No claim of minimum dimension.
+
+\textbf{Original question.} Bachoc, Bekker, Moustrou and de Oliveira Filho, \emph{Obtuse almost-equiangular sets}, \href{https://arxiv.org/pdf/2504.11086v2\#page=4}{arXiv:2504.11086v2, \S{}1.3, printed and PDF p. 4}: ``It remains an open question whether a maximum obtuse almost-equiangular set is always a double regular n-simplex.'' Theorem 1.1 gives the maximum size \texttt{2(n+1)} at inner product \texttt{-1/n}. Theorem 1.4 proves uniqueness for \texttt{2\allowbreak <=\allowbreak n\allowbreak <=\allowbreak 5}. The same question is retained in Bekker's \href{https://arxiv.org/html/2609.34845v1\#S8}{2026 thesis, Chapter 8, just before Theorem 8.4}.
+
+\subsection*{1. An orthogonal matrix on a folded cube}
+
+Write \texttt{V\allowbreak =\allowbreak F\_2\textasciicircum{}4}, with bit vectors written as integers 0 through 15. Use XOR for addition and take five shifts \texttt{s\allowbreak =\allowbreak (1,2,4,8,15)}. Their signed shifts on the standard basis of \texttt{R\textasciicircum{}16} are \texttt{R\_i\allowbreak e\_x\allowbreak =\allowbreak (-1)\textasciicircum{}\{<a\_i,x>\}\allowbreak e\_\{x+s\_i\}}, where the bit masks are \texttt{a\allowbreak =\allowbreak (0,1,3,7,5)} and the pairing is the mod-two dot product.
+
+For every i, \texttt{<a\_i,s\_i>=0}, so each \texttt{R\_i} is a symmetric involution. For i < j <= 4 (indices 1 through 5), exactly the j-th mask includes the i-th shift bit among the two cross pairings. For j=5, the mask 5 has bit values (1,0,1,0) on the first four shifts, whereas \texttt{<a\_i,15>} has values (0,1,0,1). Thus \texttt{<a\_i,s\_j>+<a\_j,s\_i>=1} whenever i and j differ. Applying both compositions to each basis vector proves \texttt{R\_iR\_j=-R\_jR\_i}.
+
+Set \texttt{H=(2R\_1+2R\_2+2R\_3+2R\_4+3R\_5)/5}. The anticommutators vanish and the squared coefficients sum to one, so \texttt{H\textasciicircum{}2=I}. The diagonal is zero and the support of H is the Cayley graph with the five shifts. It is triangle-free: no two different shifts sum to a third. It contains the odd cycle \texttt{0,1,3,7,15,0}. Let \texttt{T} be the \textbf{unsigned} shift by 1, also a symmetric involution, supported on a perfect matching of this graph.
+
+\subsection*{2. The centering lift}
+
+Let \texttt{P\_+=(1/2)[[1,1],[1,1]]} and \texttt{P\_-=(1/2)[[1,-1],[-1,1]]}. Define the 32 by 32 matrix \texttt{O\allowbreak =\allowbreak T\allowbreak tensor\allowbreak P\_+\allowbreak +\allowbreak H\allowbreak tensor\allowbreak P\_-}.
+
+The two complementary orthogonal projections kill the mixed products, so \texttt{O\textasciicircum{}2\allowbreak =\allowbreak I}, and O is symmetric. Its diagonal is zero. Its row sums equal one: \texttt{P\_-\allowbreak 1=0} while \texttt{P\_+\allowbreak 1=1} and \texttt{T1=1}. On each folded-cube edge not in the matching the 2 by 2 block is \texttt{H\_xy\allowbreak P\_-}, with every entry nonzero. On a matching edge the block is \texttt{P\_+\allowbreak +\allowbreak H\_xy\allowbreak P\_-}, whose entries are nonzero since \texttt{|H\_xy|<1}. All other blocks vanish. Thus the support graph of O replaces each vertex of the folded cube with two nonadjacent copies and each edge with all four edges. It is triangle-free and has the odd cycle above, taking copy 0 at each vertex. Every off-diagonal O-entry is less than 1 (in fact its absolute value is at most 7/10).
+
+\subsection*{3. The unit vectors and the obstruction}
+
+Let J be the all-ones 32 by 32 matrix and set \texttt{G\allowbreak =\allowbreak (16/15)(I+O)\allowbreak -\allowbreak J/15}. Symmetric O has eigenvalues +1 and -1 with multiplicities 16 each because its diagonal is zero. On the all-ones direction, G is zero since \texttt{(16/15)*2=32/15}. On the rest of the +1 eigenspace it acts by 32/15; on the -1 eigenspace it acts by zero. Therefore G is positive semidefinite of rank 15. Its diagonal is one; its off-diagonal entries are less than one. A Gram factorization gives 32 distinct unit vectors in \texttt{R\textasciicircum{}15}. Equivalently they are the columns of \texttt{sqrt(32/15)\allowbreak *\allowbreak [(I+O)/2\allowbreak -\allowbreak J/32]}, in that projector's 15-dimensional range.
+
+For distinct vertices, the inner product is \texttt{-1/15} exactly where O is zero. No triple can be pairwise nonzero in O, so every triple has the required pair. A partition into two simplices would give a two-coloring of the nonzero support of O, which is impossible by the exhibited odd cycle. The witness therefore refutes the universal assertion.
+
+\subsection*{Prior-art check, 2026-11-30}
+
+\smallskip\noindent\(\bullet\)\ The arXiv record lists v2 as the latest paper revision. The author publication lists of \href{https://brambekker.com/publications/}{Bekker} and \href{https://diamhomes.ewi.tudelft.nl/~fmario/publications/}{de Oliveira Filho} list the preprint; no later journal edition was located. Bekker's September 2026 thesis retains the question. Compare arXiv v2 Theorem 1.3 and Section 6, which give the orthogonal-matrix characterization and identify the all-ones eigenvector as the distinction from maximum almost-orthogonality.\par
+\smallskip\noindent\(\bullet\)\ \href{https://arxiv.org/html/2502.05031v1\#S3.SS1}{Egolf--Furst, arXiv:2502.05031v1, Theorem 3.2 and Corollary 3.3} already give a matrix supported on the Clebsch graph with two eigenvalues, and a maximum almost-orthogonal set. The signed Clebsch matrix is not claimed as new. Their displayed signed matrix, after scaling and removing the diagonal, does not fix the all-ones vector (already the first row sums to 3/sqrt(5)). Thus their result alone is not a witness for the question here.\par
+\smallskip\noindent\(\bullet\)\ The additional step is the matching/projection lift: it puts the old orthogonal matrix on the fiber difference space and a matching on the fiber constant space. It enforces the required eigenvector without adding support outside the triangle-free blowup or losing the odd cycle. Neither cited source states this step or the resulting counterexample. Searches by the exact question, double simplex, Clebsch, nonbipartite support, orthogonal row sums, and doubling/blowup found no earlier solution of this assertion. This is a bounded literature check, not priority certification.\par
+
+\section*{Verification and disclosure}
+The Lean file supplies supporting checks for the signed folded-cube support, anticommutation sign identities, and odd-cycle certificate.
+Finite replays illustrate particular instances. The arguments above establish the general statements.
+The manuscript and its evidence have undergone internal AI-assisted review.
+\bibliographystyle{amsplain}
+\nocite{*}
+\bibliography{references}
+\end{document}
